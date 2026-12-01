@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">|DIFFER|</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl">
+
+    <!-- =====================================================================
+         1. الهيدر الرئيسي
+         ===================================================================== -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-right-actions">
+                <button type="button" class="icon-btn" id="openMenuBtn" aria-label="القائمة الجانبية">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <button type="button" class="icon-btn" id="toggleSearchBtn" aria-label="زر البحث">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="brand-center">
+                <h1 class="brand-logo" onclick="resetToAllProducts()">DIFFER</h1>
+            </div>
+
+            <div class="header-left-actions">
+                <button type="button" class="lang-btn" id="toggleLangBtn" aria-label="ترجمة">
+                    <span id="langText">EN</span>
+                </button>
+                <button type="button" class="icon-btn cart-btn" id="openCartBtn" aria-label="سلة المشتريات">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="search-bar-container" id="searchBarContainer">
+            <input type="text" id="searchInput" placeholder="ابحث عن بناطيل، هودي، كرونيك أو لون...">
+            <button type="button" id="clearSearchBtn" aria-label="إغلاق البحث"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. القائمة الجانبية
+         ===================================================================== -->
+    <div class="side-drawer" id="sideDrawer">
+        <div class="drawer-top">
+            <button type="button" class="close-btn" id="closeMenuBtn" aria-label="إغلاق القائمة"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav class="drawer-nav">
+            <ul>
+                <li>
+                    <a href="#" class="drawer-link active" data-filter="all">
+                        <span class="bullet">•</span> <span id="navAllText">الكل</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="drawer-link" data-filter="summer">
+                        <span class="bullet">•</span> <span id="navSummerText">الصيفي</span>
+                    </a>
+                </li>
+                <li class="winter-item-wrapper">
+                    <div class="winter-header-row" id="toggleWinterSubmenu">
+                        <a href="#" class="drawer-link" data-filter="winter">
+                            <span class="bullet">•</span> <span id="navWinterText">الشتوي</span>
+                        </a>
+                        <button type="button" class="submenu-arrow-btn" id="winterArrowIcon" aria-label="فتح القائمة الفرعية">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <ul class="winter-submenu" id="winterSubmenu">
+                        <li>
+                            <a href="#" class="drawer-sublink" data-filter="pants">
+                                <span class="sub-bullet">•</span> <span id="navPantsText">البناطيل</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="drawer-sublink" data-filter="pullover hoodie">
+                                <span class="sub-bullet">•</span> <span id="navPulloverHoodieText">هودي بولوفر</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="drawer-sublink" data-filter="zip_up hoodie">
+                                <span class="sub-bullet">•</span> <span id="navZipHoodieText">هودي سحاب</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="drawer-sublink" data-filter="polo crewneck">
+                                <span class="sub-bullet">•</span> <span id="navPoloCrewneckText">كرونيك بولو</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="drawer-sublink" data-filter="crewneck sweatshirt">
+                                <span class="sub-bullet">•</span> <span id="navCrewneckSweatshirtText">كرونيك سويت شيرت</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <div class="drawer-brand-footer">
+            <h2>DIFFER</h2>
+        </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- =====================================================================
+         3. البانر الرئيسي بالفيديو
+         ===================================================================== -->
+    <section class="hero-section">
+        <div class="hero-video-wrapper">
+            <video class="hero-bg-video" poster="rr.jpeg" autoplay loop muted playsinline>
+                <source src="rana.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay-content">
+                <div class="hero-content">
+                    <h2 class="hero-year" id="heroYear">WINTER 2027</h2>
+                    <h1 class="hero-main-title" id="heroTitle">THE DROP</h1>
+                    <p class="hero-subtitle" id="heroSubtitle">New season. New layers.</p>
+                    <a href="#productsSection" class="btn-shop-drop" id="shopDropBtn">Shop The drop.</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3.5 نبذة عن البراند
+         ===================================================================== -->
+    <section class="brand-about-section" id="brandAboutSection">
+        <div class="container">
+            <div class="brand-about-box">
+                <h2 id="aboutHeading">عن DIFFER</h2>
+                <p id="aboutText">Be Rare, Be Differ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. قسم المنتجات الرئيسي (DROP)
+         ===================================================================== -->
+    <section class="products-section" id="productsSection">
+        <div class="container">
+            <div class="section-header-bar">
+                <h2 id="sectionCategoryHeading">DROP</h2>
+            </div>
+
+            <div class="main-carousel-wrapper" id="mainCarouselWrapper">
+                <button type="button" class="circle-nav-btn prev-circle-btn" id="homePrevBtn" aria-label="السابق">&#10095;</button>
+
+                <div class="products-track" id="productsTrack"></div>
+
+                <button type="button" class="circle-nav-btn next-circle-btn" id="homeNextBtn" aria-label="التالي">&#10094;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. نافذة تفاصيل المنتج (Modal)
+         ===================================================================== -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button type="button" class="close-btn modal-close" id="closeModalBtn" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="modal-card-stack">
+                <div class="modal-single-img-box">
+                    <img id="modalMainImg" src="" alt="">
+                    <button type="button" class="modal-img-arrow prev-img-arrow" id="modalPrevSlideBtn" aria-label="السابق">&#8249;</button>
+                    <button type="button" class="modal-img-arrow next-img-arrow" id="modalNextSlideBtn" aria-label="التالي">&#8250;</button>
+                </div>
+
+                <div class="modal-slide-caption" id="modalSlideCaption"></div>
+
+                <div class="modal-details">
+                    <div class="modal-prices">
+                        <span class="price-before" id="modalPriceBefore"></span>
+                        <span class="price-after" id="modalPriceCurrent">0 ج.م</span>
+                        <span class="discount-badge" id="modalDiscountBadge"></span>
+                    </div>
+
+                    <div class="modal-option-group">
+                        <label id="modalColorLabel">اختر اللون:</label>
+                        <div class="modal-color-swatches" id="modalColorOptions"></div>
+                    </div>
+
+                    <p class="modal-desc" id="modalDescription"></p>
+
+                    <div class="modal-option-group">
+                        <label id="modalSizeLabel">اختر المقاس:</label>
+                        <div class="modal-size-options" id="modalSizeOptions">
+                            <button type="button" class="size-btn" onclick="selectModalSize(this, 'S')">S</button>
+                            <button type="button" class="size-btn active" onclick="selectModalSize(this, 'M')">M</button>
+                            <button type="button" class="size-btn" onclick="selectModalSize(this, 'L')">L</button>
+                            <button type="button" class="size-btn" onclick="selectModalSize(this, 'XL')">XL</button>
+                            <button type="button" class="size-btn" onclick="selectModalSize(this, 'XXL')">XXL</button>
+                        </div>
+                    </div>
+
+                    <div class="modal-measurements-grid">
+                        <div class="measure-field">
+                            <label for="modalHeightInput" id="labelHeight">الطول:</label>
+                            <input type="number" id="modalHeightInput" placeholder="170" min="50" max="250">
+                        </div>
+                        <div class="measure-field">
+                            <label for="modalWeightInput" id="labelWeight">الوزن:</label>
+                            <input type="number" id="modalWeightInput" placeholder="80" min="20" max="250">
+                        </div>
+                        <div class="measure-field">
+                            <label for="modalSuggestedSizeInput" id="labelSuggestedSize">المقاس المقترح:</label>
+                            <input type="text" id="modalSuggestedSizeInput" placeholder="-" readonly>
+                        </div>
+                    </div>
+
+                    <div class="modal-option-group modal-qty-row">
+                        <label id="modalQtyLabel">الكمية المطلوبة:</label>
+                        <div class="qty-box">
+                            <button type="button" id="qtyMinusBtn">-</button>
+                            <input type="number" id="modalQtyInput" value="1" min="1" readonly>
+                            <button type="button" id="qtyPlusBtn">+</button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-modal-add-cart" id="modalAddToCartBtn">
+                        <i class="fa-solid fa-bag-shopping"></i> <span id="modalAddBtnText">إضافة للسلة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         6. سلة المشتريات الجانبية وفورم العميل (المنتجات أعلى الفورم)
+         ===================================================================== -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3 id="cartHeaderTitle">سلة المشتريات (<span id="cartHeaderCount">0</span>)</h3>
+            <button type="button" class="close-btn" id="closeCartBtn" aria-label="إغلاق السلة"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="cart-body">
+            <div class="cart-items-list" id="cartItemsContainer"></div>
+
+            <div class="client-form-box">
+                <h4 id="clientFormHeading">فورم العميل :-</h4>
+                <form id="whatsappOrderForm">
+                    <div class="form-field">
+                        <label for="clientName" id="labelClientName">الاسم :-</label>
+                        <input type="text" id="clientName" required placeholder="اكتب اسمك بالكامل">
+                    </div>
+                    <div class="form-field">
+                        <label for="clientPhone" id="labelClientPhone">الرقم :-</label>
+                        <input type="tel" id="clientPhone" required placeholder="01xxxxxxxxx">
+                    </div>
+                    <div class="form-field">
+                        <label for="clientAddress" id="labelClientAddress">العنوان :-</label>
+                        <textarea id="clientAddress" rows="2" required placeholder="المحافظة - المدينة - الشارع"></textarea>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total-summary">
+                <span id="totalTextLabel">الإجمالي:</span>
+                <span id="cartTotalPrice">0 ج.م</span>
+            </div>
+            <button type="button" class="btn-confirm-order" id="sendWhatsappOrderBtn">
+                <i class="fa-brands fa-whatsapp"></i> <span id="confirmOrderBtnText">تأكيد الطلب</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         6.5 سياسة الشحن والاستبدال والاسترجاع
+         ===================================================================== -->
+    <section class="policies-section" id="policiesSection">
+        <div class="container">
+            <div class="policies-grid">
+                <div class="policy-card" onclick="togglePolicyCard(this)">
+                    <div class="policy-header-row">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <h4 id="policyShippingTitle">الشحن</h4>
+                    </div>
+                    <p class="policy-text" id="policyShippingText">شحن سريع لجميع المحافظات خلال أيام عمل محددة مع إمكانية متابعة الطلب.</p>
+                </div>
+
+                <div class="policy-card" onclick="togglePolicyCard(this)">
+                    <div class="policy-header-row">
+                        <i class="fa-solid fa-rotate"></i>
+                        <h4 id="policyExchangeTitle">الاستبدال</h4>
+                    </div>
+                    <p class="policy-text" id="policyExchangeText">إمكانية الاستبدال بشرط بقاء المنتج بحالته الأصلية.</p>
+                </div>
+
+                <div class="policy-card" onclick="togglePolicyCard(this)">
+                    <div class="policy-header-row">
+                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                        <h4 id="policyReturnTitle">الاسترجاع</h4>
+                    </div>
+                    <p class="policy-text" id="policyReturnText">استرجاع المنتجات وفق شروط الفحص والملصقات الأصلية دون استخدام.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. الفوتر الرئيسي
+         ===================================================================== -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col footer-links-col">
+                <h4 id="footerLinksTitle">روابط</h4>
+                <ul>
+                    <li><a href="#productsSection" onclick="filterProductsByCategory('all')" id="fLinkAll">DROP</a></li>
+                    <li><a href="#productsSection" onclick="filterProductsByCategory('winter')" id="fLinkWinter">الشتوي</a></li>
+                    <li><a href="#productsSection" onclick="filterProductsByCategory('summer')" id="fLinkSummer">الصيفي</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col footer-owner-col">
+                <p class="owner-brand-name">DIFFER</p>
+            </div>
+
+            <div class="footer-col footer-designer-col">
+                <h4 id="footerDesignerTitle">Design</h4>
+                <div class="designer-credit-row">
+                    <span class="designer-name">With: (𝓑𝓪 𝓼 𝓴𝓸 🥱♥️)</span>
+                    <a href="https://wa.me/201029053373" target="_blank" class="designer-wa-inline" title="تواصل عبر واتساب" aria-label="تواصل عبر واتساب">
+                        <i class="fa-brands fa-whatsapp wa-icon-green"></i>
+                    </a>
+                </div>
+            </div>        </div>
+        <div class="footer-copyright">
+            <p id="copyrightText">&copy; 2026 DIFFER. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
